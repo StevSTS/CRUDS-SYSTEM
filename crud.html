@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Document</title>
+        <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    </head>
+    <body>
+        <div class="crud">
+            <div class="head">
+                <h2>Cruds</h2>
+                <p>Product Management System</p>
+            </div>
+
+            <div class="inputs">
+                <div class="createProduct">
+                    <Button class="create CreatePproduct">Create Product</Button>
+                    <div class="createOverlay"></div>
+                    <form class="createScreen">
+                        <div class="headCreate">
+                            <p>Create Product</p>
+                        </div>
+                        <div class="productInf">
+                            <div class="ptype">
+                                <input required class="inpStyle" placeholder="Title" type="text" id="title">
+                                <input required class="inpStyle" placeholder="Category" type="text" id="category">
+                                <input required min="1" max="10" class="inpStyle" placeholder="Count" type="number" id="count">
+                                <input required class="inpStyle" placeholder="Quantity" type="number" id="quantity">
+                            </div>
+                            <div class="priceCalc">
+                                <input required onkeyup="getTotal()" class="inpStyle" placeholder="Price" type="number" id="price">
+                                <input required onkeyup="getTotal()" class="inpStyle" placeholder="Taxes" type="number" id="taxes">
+                                <input required onkeyup="getTotal()" class="inpStyle" placeholder="Ads" type="number" id="ads">
+                                <input          onkeyup="getTotal()" class="inpStyle" placeholder="Discount" type="number" id="discount">
+                                <input required onkeyup="getTotal()" class="inpStyle" placeholder="%Bonus" type="number" id="bonus">
+                                <div class="priceData">
+                                    <small id="cost" class="sty cost">Cost: 0</small>
+                                    <small id="profit" class="sty profit">Profit: 0</small>
+                                    <small id="revenue" class="sty revenue">Revenue: 0</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="saveButtons">
+                            <button type="submit" id="create" class="CreateProduct">Create</button>
+                            <button type="button" id="cancel" class="cancel">Cancel</button>
+                        </div>
+                    </form>
+
+                </div>
+
+
+            </div>
+
+
+            <div class="outputs">
+                <div class="searchingP">
+                    <div class="rela">
+                        <i class="abs fa-solid fa-magnifying-glass"></i>
+                        <input onkeyup="searchData(this.value)" placeholder="Search" class="search" type="search" name="search" id="search">
+                    </div>
+                    <div class="rela">
+                        <button class="filterIcon"><i class="fa-solid fa-filter"></i></button>
+                        <div class="searchBy">
+                            <button onclick="getSearchMode(this.id); document.querySelector('.searchBy').classList.remove('active')" id="searchByTitle">Search by Title</button>
+                            <button onclick="getSearchMode(this.id); document.querySelector('.searchBy').classList.remove('active')" id="searchByCategoty">Search by Category</button>
+                        </div>
+                        <!-- <select class="select" name="" id="">
+                            <option class="seachBy" value="Search by Title">Search by Title</option>
+                            <option class="seachBy" value="Search by Category">Search by Category</option>
+                        </select> -->
+                    </div>
+                </div>
+                
+                <div class="divWrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Title</th>
+                                <th>Category</th>
+                                <th>Quantity</th>
+                                <th>Price</th>
+                                <th>Taxes</th>
+                                <th>Ads</th>
+                                <th>Discount</th>
+                                <th>Cost</th>
+                                <th>Profit</th>
+                                <th>Revenue</th>
+                                <th>Bonus</th>
+                                <th>Update</th>
+                                <th>Delete</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbody">
+                            
+                        </tbody>
+                    </table>
+                </div>
+
+
+            </div>
+
+        </div>
+
+        <script src="main.js"></script>
+    </body>
+</html>

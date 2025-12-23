@@ -1,0 +1,337 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+button {
+    cursor: pointer;
+    outline: none;
+    border: none;
+    background: none;
+    color: white;
+}
+
+input{
+    outline: none;
+    border: none;
+}
+
+input:disabled {
+    background-color: #555;  /* ✅ */
+    color: #999;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+body{
+    background: #1e293b;
+    color: #fff;
+    font-family: system-ui;
+}
+
+.crud{
+    /* background: #000; */
+    padding: 20px 20px 0 20px;
+    width: 80%;
+    margin: auto;
+}
+
+.head{
+    text-align: center;
+}
+
+.head h2{
+    font-size: 38px;
+    margin-bottom: 5px;
+}
+
+.inputs{
+    margin: 20px 0px;
+}
+
+.createOverlay{
+    opacity: 0;
+    visibility: hidden;
+    position: fixed;
+    background: #00000061;
+    width: 100%;
+    height: 100vh;
+    top: 0;
+    left: 0;
+    transition: .3s all linear;
+    z-index: 10;
+}
+
+.createOverlay.active{
+    opacity: 1;
+    visibility: visible;
+}
+.inputs .createProduct .createScreen.active{
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%) scale(0.98);
+}
+
+.inputs .createProduct .create{
+    background: rgb(81, 81, 194);
+    color: #fff;
+    padding: 11px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: .3s all;
+}
+
+.inputs .createProduct .create:hover{
+    background: rgb(63, 63, 201);
+    scale: 1.009;
+}
+
+/* //////////////////////////////////////////// */
+.inputs .createProduct .createScreen{
+    /* opacity: 1;
+    visibility: visible; */
+    opacity: 0;
+    visibility: hidden;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.94);
+    background: #202e46;
+    width: 80%;
+    height: 72vh;
+    border-radius: 20px;
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    transition: .2s all linear;
+    z-index: 20;
+}
+
+.inputs .createProduct .createScreen .headCreate p{
+    width: fit-content;
+    margin: 10px auto 10px auto;
+    font-size: 35px;
+    font-weight: 700;
+}
+
+.inputs .createProduct .createScreen .productInf{
+    width: 100%;
+    /* background: #000; */
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.inputs .createProduct .createScreen .ptype{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+}
+
+.inputs .createProduct .createScreen .priceCalc{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+}
+
+.priceCalc .sty{
+    width: 100%;
+    background: rgba(255, 0, 0, 0.512);
+    padding: 7px 0;
+    text-align: center;
+    margin: auto;
+    /* padding: 7px 30px; */
+    border-radius: 10px;
+    transition: .4s all;
+}
+.priceCalc .sty#cost.active,.priceCalc .sty#profit.active,.priceCalc .sty#revenue.active {
+    background: rgba(60, 194, 78, 0.927);
+}
+
+.priceData{
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.productInf .inpStyle{
+    width: 100%;
+    height: 46px;
+    padding: 0px 0px 0px 10px;
+    border-radius: 7px;
+    background-color: white;
+    scale: 1;
+    transition: .1s all;
+}
+
+.productInf .inpStyle:focus{
+    background-color: rgba(255, 255, 255, 0.893);
+    scale: 1.01;
+}
+
+.saveButtons{
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.saveButtons .CreateProduct{
+    background: rgb(81, 81, 194);
+    color: #fff;
+    padding: 12px 50px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 17px;
+    font-weight: 500;
+    transition: .3s all;
+}
+
+.saveButtons .cancel{
+    background: white;
+    color: #000;
+    padding: 12px 50px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 17px;
+    font-weight: 500;
+    transition: .3s all;
+}
+
+
+.CreateProduct:hover{
+    background: rgb(63, 63, 201);
+    scale: 1.007;
+}
+
+.saveButtons .cancel:hover{
+    background: rgba(255, 255, 255, 0.888);
+    scale: 1.007;
+}
+
+
+
+
+/* /////////////// OUTPUT //////////////////// */
+
+.outputs .searchingP{
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin: 0 0 30px 0;
+}
+
+.outputs .searchingP input.search{
+    width: 300px;
+    height: 39px;
+    border-radius: 8px;
+    padding: 0 10px 0 32px;
+}
+
+.outputs .searchingP .filterIcon{
+    font-size: 22px;
+    background: none;
+    color: white;
+    /* background: #000; */
+    padding: 7px 10px;
+}
+
+.rela{
+    position: relative;
+}
+
+.rela .abs{
+    position: absolute;
+    color: rgba(201, 194, 194, 0.826);
+    font-size: 20px;
+    top: 50%;
+    left: 6px;
+    transform: translateY(-50%);
+}
+
+
+.outputs .searchingP .searchBy{
+    opacity: 0;
+    visibility: hidden;
+    position: absolute;
+    left: 0;
+    top: 120%;
+    background: white;
+    color: black;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 220px;
+    border-radius: 8px;
+    z-index: 25;
+    transition: .3s all;
+}
+
+.outputs .searchingP .searchBy.active{
+    opacity: 1;
+    visibility: visible;
+    top: 100%;
+}
+
+.outputs .searchingP .searchBy button{
+    text-align: start;
+    color: black;
+    background: #dfdddd;
+    width: 100%;
+    padding: 8px;
+    border-radius: 4px;
+    transition: .3s all;
+}
+
+.outputs .searchingP .searchBy button:hover{
+    background: #d1d0d0f3;
+}
+
+/* Table */
+.divWrapper{
+    height: 66.6vh;
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+
+table{
+    width: 100%;
+    text-align: center;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+table thead {
+    position: sticky;
+    top: 0;
+    background: #1e293b;
+    z-index: 1;
+}
+
+th,td{
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.118);
+}
+
+button#update{
+    background: rgba(60, 194, 78, 0.927);
+    width: 80%;
+    height: 35px;
+    border-radius: 6px;
+    transition: .3s all;
+}
+button#delete{
+    background: rgb(189, 3, 3);
+    width: 100%;
+    height: 35px;
+    border-radius: 6px;
+    transition: .3s all;
+}
+button#update:hover{
+    background: rgba(60, 194, 78, 0.723);
+}
+button#delete:hover{
+    background: rgba(189, 3, 3, 0.823);
+}
